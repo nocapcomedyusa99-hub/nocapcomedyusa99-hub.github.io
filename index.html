@@ -3,41 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>মোবাইল ফোন ক্যাটালগ ও বাজারদর</title>
+    <title>সম্পূর্ণ মোবাইল ফোন ক্যাটালগ ও বাজারদর</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; color: #1f2937; }
         header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; padding: 2.2rem 1rem; text-align: center; }
-        header h1 { font-size: 2rem; margin-bottom: 6px; }
+        header h1 { font-size: 1.9rem; margin-bottom: 6px; }
         header p { color: #cbd5e1; font-size: 0.95rem; }
-        .controls { max-width: 1250px; margin: -22px auto 25px; padding: 15px 20px; background: #ffffff; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 10; }
-        .top-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-        .search-box { flex: 1; min-width: 240px; }
-        .search-box input { width: 100%; padding: 11px 15px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; outline: none; }
-        .search-box input:focus { border-color: #2563eb; }
-        .counter { font-weight: bold; color: #2563eb; background: #eff6ff; padding: 9px 15px; border-radius: 8px; font-size: 0.9rem; }
-        .filter-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
-        .filter-btn { padding: 6px 14px; border: 1px solid #e5e7eb; background: #f9fafb; color: #374151; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
-        .filter-btn:hover, .filter-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
-        .container { max-width: 1250px; margin: 20px auto 50px; padding: 0 20px; }
+        .container { max-width: 1250px; margin: 30px auto 50px; padding: 0 18px; }
+        .section-title { font-size: 1.4rem; color: #0f172a; margin: 30px 0 18px; border-left: 5px solid #2563eb; padding-left: 12px; }
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
-        .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: 0.2s; position: relative; }
-        .card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); }
+        .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
         .badge-upcoming { position: absolute; top: 10px; right: 10px; background: #dc2626; color: #fff; padding: 4px 10px; font-size: 0.75rem; font-weight: bold; border-radius: 15px; }
         .badge-market { position: absolute; top: 10px; right: 10px; background: #059669; color: #fff; padding: 4px 10px; font-size: 0.75rem; font-weight: bold; border-radius: 15px; }
         .card img { width: 100%; height: 200px; object-fit: contain; background: #fff; padding: 14px; border-bottom: 1px solid #f3f4f6; }
         .card-content { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; }
         .brand-tag { font-size: 0.75rem; color: #2563eb; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
         .card h2 { font-size: 1.15rem; color: #111827; margin-bottom: 8px; }
-        .specs { list-style: none; color: #4b5563; font-size: 0.85rem; margin-bottom: 14px; line-height: 1.55; }
-        .specs li { border-bottom: 1px dashed #f3f4f6; padding-bottom: 2px; margin-bottom: 2px; }
+        .specs { list-style: none; color: #4b5563; font-size: 0.85rem; margin-bottom: 14px; line-height: 1.6; }
+        .specs li { border-bottom: 1px dashed #f3f4f6; padding-bottom: 3px; margin-bottom: 3px; }
         .price-box { margin-top: auto; padding-top: 10px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
         .price-label { font-size: 0.85rem; color: #6b7280; font-weight: 600; }
         .price { font-weight: bold; color: #059669; font-size: 1.15rem; }
         .upcoming-text { font-weight: bold; color: #dc2626; font-size: 0.95rem; background: #fef2f2; padding: 4px 9px; border-radius: 6px; }
-        .load-more-wrap { text-align: center; margin-top: 30px; }
-        .load-btn { background: #1e293b; color: #fff; border: none; padding: 11px 28px; font-size: 0.95rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
-        .load-btn:hover { background: #2563eb; }
         footer { text-align: center; padding: 20px; background: #0f172a; color: #94a3b8; font-size: 0.85rem; }
     </style>
 </head>
@@ -45,62 +33,154 @@
 
 <header>
     <h1>সম্পূর্ণ মোবাইল ফোন ক্যাটালগ</h1>
-    <p>আপকামিং এবং বর্তমান বাজারের ৫০টি জনপ্রিয় ফোনের তথ্য ও বাজারদর</p>
+    <p>আপকামিং এবং বর্তমান বাজারের জনপ্রিয় ফোনের তথ্য ও বাজারদর</p>
 </header>
 
 <div class="container">
-    <div class="controls">
-        <div class="top-bar">
-            <div class="search-box">
-                <input type="text" id="searchInput" onkeyup="resetAndRender()" placeholder="ফোনের মডেল বা ব্র্যান্ড লিখে খুঁজুন...">
+
+    <h2 class="section-title">আপকামিং ফোনের মডেলসমূহ (Upcoming)</h2>
+    <div class="grid">
+        <div class="card">
+            <span class="badge-upcoming">Upcoming</span>
+            <img src="https://gsmarena.com" alt="Samsung Galaxy S27 Ultra">
+            <div class="card-content">
+                <div class="brand-tag">Samsung</div>
+                <h2>Samsung Galaxy S27 Ultra</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Dynamic AMOLED</li>
+                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite Gen 6</li>
+                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+১০ MP</li>
+                    <li><strong>ব্যাটারি:</strong> ৫৫০০ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
+                </div>
             </div>
-            <div class="counter" id="phoneCounter">মোট ফোন: ৫০টি</div>
         </div>
-        <div class="filter-buttons">
-            <button class="filter-btn active" onclick="setCategory('all', this)">সব ফোন</button>
-            <button class="filter-btn" onclick="setCategory('upcoming', this)">আপকামিং</button>
-            <button class="filter-btn" onclick="setCategory('Samsung', this)">Samsung</button>
-            <button class="filter-btn" onclick="setCategory('Apple', this)">Apple</button>
-            <button class="filter-btn" onclick="setCategory('Xiaomi', this)">Xiaomi</button>
-            <button class="filter-btn" onclick="setCategory('Vivo', this)">Vivo</button>
-            <button class="filter-btn" onclick="setCategory('Oppo', this)">Oppo</button>
-            <button class="filter-btn" onclick="setCategory('OnePlus', this)">OnePlus</button>
-            <button class="filter-btn" onclick="setCategory('Google', this)">Google</button>
-            <button class="filter-btn" onclick="setCategory('Realme', this)">Realme</button>
-            <button class="filter-btn" onclick="setCategory('Infinix', this)">Infinix</button>
+
+        <div class="card">
+            <span class="badge-upcoming">Upcoming</span>
+            <img src="https://gsmarena.com" alt="iPhone 18 Pro Max">
+            <div class="card-content">
+                <div class="brand-tag">Apple</div>
+                <h2>Apple iPhone 18 Pro Max</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Super Retina XDR</li>
+                    <li><strong>প্রসেসর:</strong> Apple A20 Pro</li>
+                    <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ৪৮+৪৮+৪৮ MP</li>
+                    <li><strong>ব্যাটারি:</strong> ৫০০০ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge-upcoming">Upcoming</span>
+            <img src="https://gsmarena.com" alt="Xiaomi 18 Pro">
+            <div class="card-content">
+                <div class="brand-tag">Xiaomi</div>
+                <h2>Xiaomi 18 Pro</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৪ ইঞ্চি LTPO AMOLED</li>
+                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite Gen 6</li>
+                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ২০০+২০০+৫০ MP Leica</li>
+                    <li><strong>ব্যাটারি:</strong> ৬০০০ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="badge-upcoming">Upcoming</span>
+            <img src="https://gsmarena.com" alt="Vivo X500 Pro">
+            <div class="card-content">
+                <div class="brand-tag">Vivo</div>
+                <h2>Vivo X500 Pro</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৩৬ ইঞ্চি LTPO AMOLED</li>
+                    <li><strong>প্রসেসর:</strong> Dimensity 9600</li>
+                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ৫০+৬৪+৫০ MP ZEISS</li>
+                    <li><strong>ব্যাটারি:</strong> ৬৫১০ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="grid" id="phoneGrid"></div>
-    <div class="load-more-wrap">
-        <button class="load-btn" id="loadMoreBtn" onclick="loadMore()">আরও ফোন দেখুন</button>
-    </div>
-</div>
 
-<footer>
-    <p>&copy; ২০২৬ মোবাইল ইনফরমেশন পোর্টাল | সকল বাজারদর পরিবর্তনশীল</p>
-</footer>
+    <h2 class="section-title">বর্তমান বাজারের ফোনসমূহ (Available)</h2>
+    <div class="grid">
+        <div class="card">
+            <span class="badge-market">Available</span>
+            <img src="https://gsmarena.com" alt="Samsung Galaxy S26 Ultra">
+            <div class="card-content">
+                <div class="brand-tag">Samsung</div>
+                <h2>Samsung Galaxy S26 Ultra</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Dynamic AMOLED</li>
+                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite Gen 5</li>
+                    <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+১০ MP</li>
+                    <li><strong>ব্যাটারি:</strong> ৫০০০ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="price">৳ ১,৭৫,০০০</span>
+                </div>
+            </div>
+        </div>
 
-<script>
-const phonesData = [
-    // --- UPCOMING (৬টি) ---
-    {b:"Samsung", n:"Galaxy S27 Ultra", s:"upcoming", p:"আপকামিং", i:"https://gsmarena.com", d:"৬.৯\" AMOLED", c:"Snapdragon 8 Elite Gen 6", r:"১৬/৫১২ জিবি", cm:"২০০+৫০+৫০+১০ MP", bt:"৫৫০০ mAh"},
-    {b:"Apple", n:"iPhone 18 Pro Max", s:"upcoming", p:"আপকামিং", i:"https://gsmarena.com", d:"৬.৯\" OLED", c:"Apple A20 Pro", r:"১২/২৫৬ জিবি", cm:"৪৮+৪৮+৪৮ MP", bt:"৫০০০ mAh"},
-    {b:"Xiaomi", n:"Xiaomi 18 Pro", s:"upcoming", p:"আপকামিং", i:"https://gsmarena.com", d:"৬.৪\" LTPO AMOLED", c:"Snapdragon 8 Elite Gen 6", r:"১৬/৫১২ জিবি", cm:"২০০+২০০+৫০ MP", bt:"৬০০০ mAh"},
-    {b:"Vivo", n:"Vivo X500 Pro", s:"upcoming", p:"আপকামিং", i:"https://gsmarena.com", d:"৬.৩৬\" AMOLED", c:"Dimensity 9600", r:"১৬/৫১২ জিবি", cm:"৫০+৬৪+৫০ MP", bt:"৬৫১০ mAh"},
-    {b:"OnePlus", n:"OnePlus 15 Pro", s:"upcoming", p:"আপকামিং", i:"https://gsmarena.com", d:"৬.৮২\" AMOLED", c:"Snapdragon 8 Elite Gen 6", r:"১৬/৫১২ জিবি", cm:"৫০+৫০+৫০ MP", bt:"৬৫০০ mAh"},
-    {b:"Oppo", n:"Oppo Find X9 Ultra", s:"upcoming", p:"আপকামিং", i:"https://gsmarena.com", d:"৬.৮\" AMOLED", c:"Snapdragon 8 Elite Gen 6", r:"১৬/৫১২ জিবি", cm:"৫০+৫০+৫০+৫০ MP", bt:"৬২০০ mAh"},
+        <div class="card">
+            <span class="badge-market">Available</span>
+            <img src="https://gsmarena.com" alt="Apple iPhone 17 Pro Max">
+            <div class="card-content">
+                <div class="brand-tag">Apple</div>
+                <h2>Apple iPhone 17 Pro Max</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Super Retina XDR</li>
+                    <li><strong>প্রসেসর:</strong> Apple A19 Pro</li>
+                    <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ৪৮+৪৮+৪৮ MP</li>
+                    <li><strong>ব্যাটারি:</strong> ৪৮২৩ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="price">৳ ২,১৬,৯৯৯</span>
+                </div>
+            </div>
+        </div>
 
-    // --- SAMSUNG (১০টি) ---
-    {b:"Samsung", n:"Galaxy S26 Ultra", s:"available", p:"৳ ১,৭৫,০০০", i:"https://gsmarena.com", d:"৬.৯\" AMOLED", c:"SD 8 Elite Gen 5", r:"১২/২৫৬ জিবি", cm:"২০০+৫০+৫০+১০ MP", bt:"৫০০০ mAh"},
-    {b:"Samsung", n:"Galaxy S25 Ultra", s:"available", p:"৳ ১,৫৫,০০০", i:"https://gsmarena.com", d:"৬.৯\" AMOLED", c:"SD 8 Elite", r:"১২/২৫৬ জিবি", cm:"২০০+৫০+৫০+১০ MP", bt:"৫০০০ mAh"},
-    {b:"Samsung", n:"Galaxy S24 Ultra", s:"available", p:"৳ ১,৩৮,০০০", i:"https://gsmarena.com", d:"৬.৮\" AMOLED", c:"SD 8 Gen 3", r:"১২/২৫৬ জিবি", cm:"২০০+৫০+১২+১০ MP", bt:"৫০০০ mAh"},
-    {b:"Samsung", n:"Galaxy S24 FE", s:"available", p:"৳ ৬৮,০০০", i:"https://gsmarena.com", d:"৬.৭\" AMOLED", c:"Exynos 2400e", r:"৮/১২৮ জিবি", cm:"৫০+৮+১২ MP", bt:"৪৭০০ mAh"},
-    {b:"Samsung", n:"Galaxy Z Fold 6", s:"available", p:"৳ ১,৯৫,০০০", i:"https://gsmarena.com", d:"৭.৬\" Foldable", c:"SD 8 Gen 3", r:"১২/২৫৬ জিবি", cm:"৫০+১০+১২ MP", bt:"৪৪০০ mAh"},
-    {b:"Samsung", n:"Galaxy Z Flip 6", s:"available", p:"৳ ১,১৫,০০০", i:"https://gsmarena.com", d:"৬.৭\" Foldable", c:"SD 8 Gen 3", r:"১২/২৫৬ জিবি", cm:"৫০+১২ MP", bt:"৪০০০ mAh"},
-    {b:"Samsung", n:"Galaxy A55 5G", s:"available", p:"৳ ৪৮,৫০০", i:"https://gsmarena.com", d:"৬.৬\" AMOLED", c:"Exynos 1480", r:"৮/১২৮ জিবি", cm:"৫০+১২+৫ MP", bt:"৫০০০ mAh"},
-    {b:"Samsung", n:"Galaxy A35 5G", s:"available", p:"৳ ৩৮,০০০", i:"https://gsmarena.com", d:"৬.৬\" AMOLED", c:"Exynos 1380", r:"৮/১২৮ জিবি", cm:"৫০+৮+৫ MP", bt:"৫০০০ mAh"},
-    {b:"Samsung", n:"Galaxy M55 5G", s:"available", p:"৳ ৩৬,৫০০", i:"https://gsmarena.com", d:"৬.৭\" AMOLED+", c:"SD 7 Gen 1", r:"৮/১২৮ জিবি", cm:"৫০+৮+২ MP", bt:"৫০০০ mAh"},
-    {b:"Samsung", n:"Galaxy A15", s:"available", p:"৳ ২১,৫০০", i:"https://gsmarena.com", d:"৬.৫\" AMOLED", c:"Helio G99", r:"৬/১২৮ জিবি", cm:"৫০+৫+২ MP", bt:"৫০০০ mAh"},
+        <div class="card">
+            <span class="badge-market">Available</span>
+            <img src="https://gsmarena.com" alt="Xiaomi 15 Ultra">
+            <div class="card-content">
+                <div class="brand-tag">Xiaomi</div>
+                <h2>Xiaomi 15 Ultra</h2>
+                <ul class="specs">
+                    <li><strong>ডিসপ্লে:</strong> ৬.৭৩ ইঞ্চি LTPO AMOLED</li>
+                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite</li>
+                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
+                    <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+৫০ MP</li>
+                    <li><strong>ব্যাটারি:</strong> ৫৪১০ mAh</li>
+                </ul>
+                <div class="price-box">
+                    <span class="price-label">মূল্য:</span>
+                    <span class="price">৳ ১,৯৫,০০০</span>
+                </div>
+            </div>
+        </div>
 
-    // --- APPLE (৭টি) ---
-    {b:"Apple", n:"iPhone 17 Pro Max", s:"available", p:"৳ ২,১৬,৯৯৯", i:"https://gsmarena.com", d:"৬.৯\" OLED", c:"Apple A19 Pro", r:"১২/২৫৬ জিবি", cm:"৪৮+৪৮+৪৮ MP", bt:"৪৮২৩ mAh"},
+        <div class="card">
