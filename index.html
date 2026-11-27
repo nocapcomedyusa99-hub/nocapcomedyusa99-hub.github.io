@@ -1,1 +1,141 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MobilePriceBD - বাংলাদেশের সকল মোবাইলের দাম ও স্পেসিফিকেশন</title>
+    <meta name="description" content="বাংলাদেশের সকল ব্র্যান্ডের অফিশিয়াল ও আনঅফিশিয়াল মোবাইলের লেটেস্ট দাম, আপকামিং ১৫টি ফোনের তথ্য এবং বিস্তারিত স্পেসিফিকেশন।">
+    <style>
+        :root { --primary: #0066cc; --dark: #1e293b; --light: #f8fafc; --accent: #e11d48; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--light); color: var(--dark); line-height: 1.5; }
+        
+        /* Header & Search */
+        header { background: var(--primary); color: #fff; padding: 15px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .nav-top { display: flex; justify-content: space-between; align-items: center; max-width: 1100px; margin: 0 auto 10px; }
+        .logo { font-size: 1.4rem; font-weight: bold; }
+        .search-box { max-width: 1100px; margin: 0 auto; display: flex; gap: 8px; }
+        input[type="text"] { flex: 1; padding: 10px 15px; border: none; border-radius: 6px; font-size: 1rem; outline: none; }
+
+        /* Container */
+        .container { max-width: 1100px; margin: 15px auto; padding: 0 12px; }
+        
+        /* Ad Placeholder (Google AdSense Ready) */
+        .ad-space { background: #e2e8f0; border: 1px dashed #94a3b8; text-align: center; padding: 15px; margin: 15px 0; border-radius: 6px; font-size: 0.85rem; color: #64748b; }
+
+        /* Filters */
+        .filter-section { background: #fff; padding: 12px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .filter-title { font-size: 0.95rem; font-weight: bold; margin-bottom: 8px; color: var(--primary); }
+        .chip-group { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
+        .chip { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+        .chip.active, .chip:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 10px; margin-bottom: 15px; }
+        .tab-btn { flex: 1; padding: 10px; border: none; background: #cbd5e1; font-weight: bold; border-radius: 6px; cursor: pointer; }
+        .tab-btn.active { background: var(--dark); color: #fff; }
+
+        /* Phone Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+        .card { background: #fff; border-radius: 8px; padding: 12px; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; position: relative; }
+        .badge { position: absolute; top: 8px; left: 8px; background: var(--accent); color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; }
+        .card img { width: 100%; height: 130px; object-fit: contain; margin-bottom: 10px; }
+        .brand-tag { font-size: 0.75rem; color: #64748b; text-transform: uppercase; }
+        .phone-name { font-size: 0.95rem; font-weight: bold; margin: 4px 0; color: var(--dark); }
+        .price { font-size: 1rem; font-weight: bold; color: var(--primary); margin: 5px 0; }
+        .specs-mini { font-size: 0.75rem; color: #475569; margin-bottom: 10px; }
+        .btn-details { background: var(--primary); color: #fff; border: none; padding: 7px; border-radius: 5px; font-size: 0.85rem; cursor: pointer; width: 100%; }
+
+        /* Modal for Full Specs */
+        .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 15px; }
+        .modal-content { background: #fff; max-width: 500px; width: 100%; border-radius: 10px; padding: 20px; max-height: 85vh; overflow-y: auto; position: relative; }
+        .close-btn { position: absolute; top: 12px; right: 15px; font-size: 1.5rem; cursor: pointer; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        td { padding: 8px; border-bottom: 1px solid #e2e8f0; }
+        td:first-child { font-weight: bold; width: 35%; color: #475569; }
+
+        footer { text-align: center; padding: 20px; font-size: 0.85rem; color: #64748b; margin-top: 30px; border-top: 1px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="nav-top">
+        <div class="logo">📱 MobilePriceBD</div>
+        <span style="font-size: 0.8rem;">Live BD Price</span>
+    </div>
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ফোনের নাম বা ব্র্যান্ড লিখুন (যেমন: Samsung, iPhone)..." onkeyup="filterPhones()">
+    </div>
+</header>
+
+<div class="container">
+    <!-- Top AdSense Banner -->
+    <div class="ad-space">Google AdSense Banner Space (728x90 / Responsive)</div>
+
+    <!-- Main Category Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('all', this)">সকল মোবাইল ফোন</button>
+        <button class="tab-btn" onclick="switchTab('upcoming', this)">🔥 আপকামিং ১৫টি ফোন</button>
+    </div>
+
+    <!-- Brand Filter -->
+    <div class="filter-section">
+        <div class="filter-title">ব্র্যান্ড অনুযায়ী খুঁজুন:</div>
+        <div class="chip-group" id="brandFilters">
+            <div class="chip active" onclick="setBrand('All', this)">সব ব্র্যান্ড</div>
+            <div class="chip" onclick="setBrand('Samsung', this)">Samsung</div>
+            <div class="chip" onclick="setBrand('Apple', this)">Apple</div>
+            <div class="chip" onclick="setBrand('Xiaomi', this)">Xiaomi</div>
+            <div class="chip" onclick="setBrand('Vivo', this)">Vivo</div>
+            <div class="chip" onclick="setBrand('Realme', this)">Realme</div>
+            <div class="chip" onclick="setBrand('Oppo', this)">Oppo</div>
+        </div>
+    </div>
+
+    <!-- Price Range Filter -->
+    <div class="filter-section">
+        <div class="filter-title">বাজেট / প্রাইস রেঞ্জ (৳):</div>
+        <div class="chip-group" id="priceFilters">
+            <div class="chip active" onclick="setPrice(0, 999999, this)">সব দাম</div>
+            <div class="chip" onclick="setPrice(5000, 10000, this)">৳৫,০০০ - ৳১০,০০০</div>
+            <div class="chip" onclick="setPrice(10001, 15000, this)">৳১০,০০০ - ৳১৫,০০০</div>
+            <div class="chip" onclick="setPrice(15001, 20000, this)">৳১৫,০০০ - ৳২০,০০০</div>
+            <div class="chip" onclick="setPrice(20001, 35000, this)">৳২০,০০০ - ৳৩৫,০০০</div>
+            <div class="chip" onclick="setPrice(35001, 999999, this)">৳৩৫,০০০+ (Flagship)</div>
+        </div>
+    </div>
+
+    <!-- Phone List Grid -->
+    <div class="grid" id="phoneGrid"></div>
+
+    <!-- Bottom AdSense Banner -->
+    <div class="ad-space">Google AdSense In-Feed Ad Space</div>
+</div>
+
+<!-- Details Popup Modal -->
+<div class="modal" id="specModal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3 id="mTitle" style="color: var(--primary);"></h3>
+        <p id="mPrice" style="font-weight: bold; margin: 5px 0; color: var(--accent);"></p>
+        <table id="mTable"></table>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 MobilePriceBD | বাংলাদেশের সেরা মোবাইল ইনফরমেশন পোর্টাল
+</footer>
+
+<script>
+    // মোবাইল ডাটাবেজ (এখান থেকেই অটোমেটিক বা মোবাইল থেকে আপডেট হবে)
+    const phones = [
+        { id: 1, name: "Samsung Galaxy A05", brand: "Samsung", price: 13999, type: "available", img: "https://gsmarena.com", ram: "4GB/6GB", storage: "64GB/128GB", camera: "50MP + 2MP", battery: "5000mAh (25W)", display: "6.7\" PLS LCD", processor: "Helio G85" },
+        { id: 2, name: "Xiaomi Redmi 13C", brand: "Xiaomi", price: 14499, type: "available", img: "https://gsmarena.com", ram: "6GB/8GB", storage: "128GB", camera: "50MP Triple", battery: "5000mAh (18W)", display: "6.74\" 90Hz", processor: "Helio G85" },
+        { id: 3, name: "Realme C53", brand: "Realme", price: 17999, type: "available", img: "https://gsmarena.com", ram: "6GB", storage: "128GB", camera: "50MP", battery: "5000mAh (33W)", display: "6.74\" 90Hz", processor: "Unisoc T612" },
+        { id: 4, name: "Vivo Y17s", brand: "Vivo", price: 15999, type: "available", img: "https://gsmarena.com", ram: "6GB", storage: "128GB", camera: "50MP", battery: "5000mAh", display: "6.56\" IPS", processor: "Helio G85" },
+        { id: 5, name: "iPhone 16 Pro Max", brand: "Apple", price: 185000, type: "available", img: "https://gsmarena.com", ram: "8GB", storage: "256GB/1TB", camera: "48MP Pro", battery: "4685mAh", display: "6.9\" LTPO OLED", processor: "Apple A18 Pro" },
+        { id: 6, name: "Samsung Galaxy S26 Ultra", brand: "Samsung", price: 165000, type: "upcoming", img: "https://gsmarena.com", ram: "16GB", storage: "512GB", camera: "200MP Quad", battery: "5500mAh (65W)", display: "6.9\" Dynamic AMOLED", processor: "Snapdragon 8 Elite" },
+        { id: 7, name: "Xiaomi 16 Pro", brand: "Xiaomi", price: 95000, type: "upcoming", img: "https://gsmarena.com", ram: "12GB", storage: "256GB", camera: "50MP Leica", battery: "6000mAh (120W)", display: "6.73\" AMOLED", processor: "Snapdragon 8 Elite" },
+        { id: 8, name: "Oppo A18", brand: "Oppo", price: 13990, type: "available", img: "https://gsmarena.com", ram: "4GB", storage: "128GB", camera: "8MP", battery: "5000mAh", display: "6.56\" 90Hz", processor: "Helio G85" },
