@@ -3,130 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MobileDokan - অরিজিনাল ছবিসহ স্মার্টফোন ক্যাটালগ</title>
+<title>MobileDokan - স্মার্টফোন ক্যাটালগ</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: sans-serif; background: #f4f6f9; color: #1e293b; }
-header { background: #1e293b; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
-.header-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-.logo { font-size: 1.5rem; font-weight: 800; color: #fff; }
+body { font-family: sans-serif; background: #f1f5f9; color: #0f172a; }
+header { background: #1e293b; color: #fff; padding: 16px; text-align: center; position: sticky; top: 0; z-index: 50; }
+.logo { font-size: 1.5rem; font-weight: 800; }
 .logo span { color: #38bdf8; }
-.search-box { flex: 1; min-width: 220px; max-width: 420px; }
-.search-box input { width: 100%; padding: 9px 14px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; outline: none; }
-.nav-bar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 15px; overflow-x: auto; white-space: nowrap; }
-.nav-btn { padding: 6px 14px; margin-right: 6px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 5px; font-weight: 600; cursor: pointer; }
-.nav-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-.container { max-width: 1200px; margin: 20px auto 50px; padding: 0 15px; }
-.budget-box { background: #fff; padding: 12px 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-.p-btn { padding: 5px 10px; margin: 4px 4px 0 0; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 4px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
-.p-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-.count-badge { background: #e0f2fe; color: #0284c7; padding: 6px 12px; border-radius: 6px; font-weight: 700; font-size: 0.88rem; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: 0.2s; }
-.card:hover { border-color: #0284c7; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
-.badge { position: absolute; top: 8px; left: 8px; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; z-index: 2; }
-.bg-up { background: #dc2626; }
-.bg-off { background: #16a34a; }
-.bg-unoff { background: #d97706; }
-.img-wrap { width: 100%; height: 195px; display: flex; align-items: center; justify-content: center; padding: 12px; border-bottom: 1px solid #f1f5f9; background: #fff; }
-.img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.nav { background: #fff; padding: 10px; text-align: center; border-bottom: 1px solid #e2e8f0; overflow-x: auto; white-space: nowrap; }
+.nav a { display: inline-block; text-decoration: none; color: #1e293b; background: #f8fafc; border: 1px solid #cbd5e1; padding: 6px 14px; border-radius: 5px; font-size: 0.85rem; font-weight: 700; margin: 0 3px; }
+.nav a:hover { background: #0284c7; color: #fff; }
+.container { max-width: 1200px; margin: 20px auto 40px; padding: 0 15px; }
+.sec-title { font-size: 1.25rem; background: #fff; padding: 10px 14px; border-left: 4px solid #0284c7; margin: 25px 0 15px; border-radius: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.tag-up { position: absolute; top: 8px; left: 8px; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+.tag-off { position: absolute; top: 8px; left: 8px; background: #16a34a; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+.img-box { width: 100%; height: 190px; display: flex; align-items: center; justify-content: center; padding: 14px; background: #fff; border-bottom: 1px solid #f1f5f9; }
+.img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .card-body { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; }
-.p-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; color: #0f172a; }
-.p-price { font-size: 1.05rem; font-weight: 800; color: #0284c7; margin-bottom: 8px; }
-.p-price.up { color: #dc2626; }
-.specs { list-style: none; font-size: 0.8rem; color: #475569; line-height: 1.5; margin-bottom: 12px; }
-.view-btn { margin-top: auto; width: 100%; padding: 9px; background: #0284c7; color: #fff; border: none; border-radius: 5px; font-weight: 700; cursor: pointer; }
-.view-btn:hover { background: #0369a1; }
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 999; justify-content: center; align-items: center; padding: 15px; }
-.modal-box { background: #fff; max-width: 480px; width: 100%; border-radius: 10px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
-.modal-head { background: #1e293b; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
-.close-btn { background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
-.modal-body { padding: 16px; }
-.modal-img { width: 100%; height: 200px; object-fit: contain; background: #f8fafc; margin-bottom: 12px; padding: 10px; border: 1px solid #e2e8f0; }
-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-td { padding: 8px; border: 1px solid #e2e8f0; }
-td:first-child { font-weight: 700; background: #f8fafc; width: 35%; }
-footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 0.85rem; }
+.brand { font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+.name { font-size: 1.05rem; font-weight: 700; margin: 4px 0; color: #0f172a; }
+.price { font-size: 1.1rem; font-weight: 800; color: #0284c7; margin-bottom: 10px; }
+.price.up { color: #dc2626; }
+details { margin-top: auto; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 5px; padding: 8px 10px; }
+summary { font-size: 0.85rem; font-weight: 700; color: #0284c7; cursor: pointer; }
+.spec-list { list-style: none; margin-top: 8px; font-size: 0.82rem; color: #334155; line-height: 1.6; border-top: 1px dashed #cbd5e1; padding-top: 6px; }
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 0.85rem; margin-top: 30px; }
 </style>
 </head>
 <body>
 
 <header>
-    <div class="header-inner">
-        <div class="logo">Mobile<span>Dokan</span></div>
-        <div class="search-box">
-            <input type="text" id="searchInput" onkeyup="renderPhones()" placeholder="ফোনের মডেল বা ব্র্যান্ড খুঁজুন...">
-        </div>
-    </div>
+    <div class="logo">Mobile<span>Dokan</span></div>
+    <p style="font-size:0.82rem; color:#cbd5e1; margin-top:4px;">সকল স্মার্টফোনের আসল ছবি, বাজারদর ও বিস্তারিত তথ্য</p>
 </header>
 
-<div class="nav-bar">
-    <button class="nav-btn active" onclick="setType('all', this)">সব ফোন</button>
-    <button class="nav-btn" onclick="setType('upcoming', this)">Upcoming</button>
-    <button class="nav-btn" onclick="setType('official', this)">Official</button>
-    <button class="nav-btn" onclick="setType('unofficial', this)">Unofficial</button>
-    <button class="nav-btn" onclick="setType('Samsung', this)">Samsung</button>
-    <button class="nav-btn" onclick="setType('Apple', this)">Apple</button>
-    <button class="nav-btn" onclick="setType('Google', this)">Google</button>
-    <button class="nav-btn" onclick="setType('Xiaomi', this)">Xiaomi</button>
-    <button class="nav-btn" onclick="setType('OnePlus', this)">OnePlus</button>
-    <button class="nav-btn" onclick="setType('Nothing', this)">Nothing</button>
+<div class="nav">
+    <a href="#upcoming">Upcoming</a>
+    <a href="#samsung">Samsung</a>
+    <a href="#apple">Apple</a>
+    <a href="#google">Google</a>
+    <a href="#xiaomi">Xiaomi & OnePlus</a>
 </div>
 
 <div class="container">
-    <div class="budget-box">
-        <div>
-            <div style="font-size:0.85rem; font-weight:700; margin-bottom:4px;">বাজেট অনুযায়ী খুঁজুন:</div>
-            <button class="p-btn active" onclick="setPrice('all', this)">সব বাজেট</button>
-            <button class="p-btn" onclick="setPrice('u50', this)">৳৫০,০০০ এর নিচে</button>
-            <button class="p-btn" onclick="setPrice('50to150', this)">৳৫০,০০০ - ৳১,৫০,০০০</button>
-            <button class="p-btn" onclick="setPrice('a150', this)">৳১,৫০,০০০+</button>
+
+    <h2 class="sec-title" id="upcoming">আপকামিং স্মার্টফোন (Upcoming)</h2>
+    <div class="grid">
+        <div class="card">
+            <span class="tag-up">Upcoming</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="Galaxy S27 Ultra"></div>
+            <div class="card-body">
+                <div class="brand">Samsung</div>
+                <div class="name">Galaxy S27 Ultra</div>
+                <div class="price up">Coming soon</div>
+                <details>
+                    <summary>বিস্তারিত তথ্য দেখুন</summary>
+                    <ul class="spec-list">
+                        <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি AMOLED</li>
+                        <li><strong>প্রসেসর:</strong> SD 8 Elite Gen 6</li>
+                        <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
+                        <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+১০ MP</li>
+                        <li><strong>ব্যাটারি:</strong> ৫৫০০ mAh</li>
+                    </ul>
+                </details>
+            </div>
         </div>
-        <div class="count-badge" id="phoneCount">মোট: ২৪টি ফোন</div>
+
+        <div class="card">
+            <span class="tag-up">Upcoming</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="iPhone 20 Pro Max"></div>
+            <div class="card-body">
+                <div class="brand">Apple</div>
+                <div class="name">iPhone 20 Pro Max</div>
+                <div class="price up">Coming soon</div>
+                <details>
+                    <summary>বিস্তারিত তথ্য দেখুন</summary>
+                    <ul class="spec-list">
+                        <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Super Retina</li>
+                        <li><strong>প্রসেসর:</strong> Apple A21 Pro</li>
+                        <li><strong>মেমোরি:</strong> ১২ জিবি / ৫১২ জিবি</li>
+                        <li><strong>ক্যামেরা:</strong> ২০০+৪৮+৪৮ MP</li>
+                        <li><strong>ব্যাটারি:</strong> ৫২০০ mAh</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+
+        <div class="card">
+            <span class="tag-up">Upcoming</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="Pixel 11 Pro XL"></div>
+            <div class="card-body">
+                <div class="brand">Google</div>
+                <div class="name">Pixel 11 Pro XL</div>
+                <div class="price up">Coming soon</div>
+                <details>
+                    <summary>বিস্তারিত তথ্য দেখুন</summary>
+                    <ul class="spec-list">
+                        <li><strong>ডিসপ্লে:</strong> ৬.৮ ইঞ্চি OLED 120Hz</li>
+                        <li><strong>প্রসেসর:</strong> Google Tensor G6</li>
+                        <li><strong>মেমোরি:</strong> ১৬ জিবি / ২৫৬ জিবি</li>
+                        <li><strong>ক্যামেরা:</strong> ৫০+৪৮+৪৮ MP</li>
+                        <li><strong>ব্যাটারি:</strong> ৫৩০০ mAh</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
     </div>
 
-    <div class="grid" id="phoneGrid"></div>
-</div>
-
-<div class="modal" id="specModal" onclick="if(event.target.id==='specModal') closeModal()">
-    <div class="modal-box">
-        <div class="modal-head">
-            <h3 id="mTitle"></h3>
-            <button class="close-btn" onclick="closeModal()">&times;</button>
+    <h2 class="sec-title" id="samsung">Samsung স্মার্টফোন</h2>
+    <div class="grid">
+        <div class="card">
+            <span class="tag-off">Official</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="Galaxy S24 Ultra"></div>
+            <div class="card-body">
+                <div class="brand">Samsung</div>
+                <div class="name">Galaxy S24 Ultra</div>
+                <div class="price">৳ ১,৩৮,০০০</div>
+                <details>
+                    <summary>বিস্তারিত তথ্য দেখুন</summary>
+                    <ul class="spec-list">
+                        <li><strong>ডিসপ্লে:</strong> ৬.৮ ইঞ্চি AMOLED</li>
+                        <li><strong>প্রসেসর:</strong> Snapdragon 8 Gen 3</li>
+                        <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
+                        <li><strong>ক্যামেরা:</strong> ২০০+৫০+১২+১০ MP</li>
+                        <li><strong>ব্যাটারি:</strong> ৫০০০ mAh</li>
+                    </ul>
+                </details>
+            </div>
         </div>
-        <div class="modal-body">
-            <img id="mImg" class="modal-img" src="" alt="">
-            <table>
-                <tr><td>ব্র্যান্ড</td><td id="mBrand"></td></tr>
-                <tr><td>স্ট্যাটাস</td><td id="mType"></td></tr>
-                <tr><td>বাজারমূল্য</td><td id="mPrice" style="font-weight:bold; color:#0284c7;"></td></tr>
-                <tr><td>রিলিজ</td><td id="mRel"></td></tr>
-                <tr><td>ডিসপ্লে</td><td id="mDisp"></td></tr>
-                <tr><td>প্রসেসর</td><td id="mChip"></td></tr>
-                <tr><td>র‍্যাম ও স্টোরেজ</td><td id="mRam"></td></tr>
-                <tr><td>ক্যামেরা</td><td id="mCam"></td></tr>
-                <tr><td>ব্যাটারি</td><td id="mBat"></td></tr>
-            </table>
+
+        <div class="card">
+            <span class="tag-off">Official</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="Galaxy S24"></div>
+            <div class="card-body">
+                <div class="brand">Samsung</div>
+                <div class="name">Galaxy S24</div>
+                <div class="price">৳ ৮৫,০০০</div>
+                <details>
+                    <summary>বিস্তারিত তথ্য দেখুন</summary>
+                    <ul class="spec-list">
+                        <li><strong>ডিসপ্লে:</strong> ৬.২ ইঞ্চি AMOLED</li>
+                        <li><strong>প্রসেসর:</strong> Exynos 2400</li>
+                        <li><strong>মেমোরি:</strong> ৮ জিবি / ২৫৬ জিবি</li>
+                        <li><strong>ক্যামেরা:</strong> ৫০+১০+১২ MP</li>
+                        <li><strong>ব্যাটারি:</strong> ৪০০০ mAh</li>
+                    </ul>
+                </details>
+            </div>
         </div>
-    </div>
-</div>
 
-<footer>
-    <p>&copy; ২০২৬ MobileDokan Portal | শুধুমাত্র স্মার্টফোনের তথ্য ও বাজারদর জানার ওয়েবসাইট</p>
-</footer>
+        <div class="card">
+            <span class="tag-off">Official</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="Galaxy S23 Ultra"></div>
+            <div class="card-body">
+                <div class="brand">Samsung</div>
+                <div class="name">Galaxy S23 Ultra</div>
+                <div class="price">৳ ১,০৫,০০০</div>
+                <details>
+                    <summary>বিস্তারিত তথ্য দেখুন</summary>
+                    <ul class="spec-list">
+                        <li><strong>ডিসপ্লে:</strong> ৬.৮ ইঞ্চি AMOLED</li>
+                        <li><strong>প্রসেসর:</strong> Snapdragon 8 Gen 2</li>
+                        <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
+                        <li><strong>ক্যামেরা:</strong> ২০০+১০+১০+১২ MP</li>
+                        <li><strong>ব্যাটারি:</strong> ৫০০০ mAh</li>
+                    </ul>
+                </details>
+            </div>
+        </div>
 
-<script>
-var w = "https://wikimedia.org";
-
-var phones = [
-    // UPCOMING (৪টি)
-    { b: "Samsung", n: "Galaxy S27 Ultra", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Jan 2027", d: "6.9 inch AMOLED", c: "SD 8 Elite Gen 6", rm: "16GB / 512GB", cm: "200MP Quad", bt: "5500mAh", i: w + "9/9e/Samsung_Galaxy_s24_series.jpg/500px-Samsung_Galaxy_s24_series.jpg" },
-    { b: "Apple", n: "iPhone 20 Pro Max", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Sep 2027", d: "6.9 inch OLED", c: "Apple A21 Pro", rm: "12GB / 512GB", cm: "200MP Triple", bt: "5200mAh", i: w + "f/fa/IPhone_16_Pro_Max_desert_titanium.png/500px-IPhone_16_Pro_Max_desert_titanium.png" },
-    { b: "Google", n: "Pixel 11 Pro XL", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Aug 2027", d: "6.8 inch OLED", c: "Tensor G6", rm: "16GB / 256GB", cm: "50MP Triple", bt: "5300mAh", i: w + "4/49/Pixel_9.jpg/500px-Pixel_9.jpg" },
-    { b: "Xiaomi", n: "Xiaomi 18 Pro", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Dec 2026", d: "6.4 inch AMOLED", c: "SD 8 Elite Gen 6", rm: "16GB / 512GB", cm: "200MP Leica", bt: "6000mAh", i: w + "2/2b/Xiaomi_14_Ultra.jpg/500px-Xiaomi_14_Ultra.jpg" },
-
-    // SAMSUNG (৬টি আলাদা ছবি)
-    { b: "Samsung", n: "Galaxy S24 Ultra", t: "official", p: 138000, pt: "৳ ১,৩৮,০০০", rel: "2024, Jan 24", d: "6.8 inch AMOLED", c: "SD 8 Gen 3", rm: "12GB / 256GB", cm: "200MP Quad", bt: "5000mAh", i: w + "9/9e/Samsung_Galaxy_s24_series.jpg/500px-Samsung_Galaxy_s24_series.jpg" },
-    { b: "Samsung", n: "Galaxy S24", t: "official", p: 85000, pt: "৳ ৮৫,০০০", rel: "2024, Jan 24", d: "6.2 inch AMOLED", c: "Exynos 2400", rm: "8GB / 256GB", cm: "50MP Triple", bt: "4000mAh", i: w + "3/3e/Samsung_Galaxy_S24.jpg/500px-Samsung_Galaxy_S24.jpg" },
-    { b: "Samsung", n: "Galaxy S23 Ultra", t: "unofficial", p: 105000, pt: "৳ ১,০৫,০০০", rel: "2023, Feb 17", d: "6.8 inch AMOLED", c: "SD 8 Gen 2", rm: "12GB / 256GB", cm: "200MP Quad", bt: "5000mAh", i: w + "a/a5/Samsung_Galaxy_S23_Ultra.jpg/500px-Samsung_Galaxy_S23_Ultra.jpg" },
-    { b: "Samsung", n: "Galaxy Z Fold 5", t: "official", p: 175000, pt: "৳ ১,৭৫,০০০", rel: "2023, Aug 11", d: "7.6 inch Foldable", c: "SD 8 Gen 2", rm: "12GB / 512GB", cm: "50MP Triple", bt: "4400mAh", i: w + "2/25/Samsung_Galaxy_Z_Fold_5.jpg/500px-Samsung_Galaxy_Z_Fold_5.jpg" },
+        <div class="card">
+            <span class="tag-off">Official</span>
+            <div class="img-box"><img src="https://wikimedia.org" alt="Galaxy Z Fold 5"></div>
