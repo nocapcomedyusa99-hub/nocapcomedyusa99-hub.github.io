@@ -3,184 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সম্পূর্ণ মোবাইল ফোন ক্যাটালগ ও বাজারদর</title>
+    <title>প্রো মোবাইল ক্যাটালগ - সকল ফোনের দাম ও বিস্তারিত</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6; color: #1f2937; }
-        header { background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; padding: 2.2rem 1rem; text-align: center; }
-        header h1 { font-size: 1.9rem; margin-bottom: 6px; }
-        header p { color: #cbd5e1; font-size: 0.95rem; }
-        .container { max-width: 1250px; margin: 30px auto 50px; padding: 0 18px; }
-        .section-title { font-size: 1.4rem; color: #0f172a; margin: 30px 0 18px; border-left: 5px solid #2563eb; padding-left: 12px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 22px; }
-        .card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-        .badge-upcoming { position: absolute; top: 10px; right: 10px; background: #dc2626; color: #fff; padding: 4px 10px; font-size: 0.75rem; font-weight: bold; border-radius: 15px; }
-        .badge-market { position: absolute; top: 10px; right: 10px; background: #059669; color: #fff; padding: 4px 10px; font-size: 0.75rem; font-weight: bold; border-radius: 15px; }
-        .card img { width: 100%; height: 200px; object-fit: contain; background: #fff; padding: 14px; border-bottom: 1px solid #f3f4f6; }
-        .card-content { padding: 16px; flex-grow: 1; display: flex; flex-direction: column; }
-        .brand-tag { font-size: 0.75rem; color: #2563eb; font-weight: 700; text-transform: uppercase; margin-bottom: 3px; }
-        .card h2 { font-size: 1.15rem; color: #111827; margin-bottom: 8px; }
-        .specs { list-style: none; color: #4b5563; font-size: 0.85rem; margin-bottom: 14px; line-height: 1.6; }
-        .specs li { border-bottom: 1px dashed #f3f4f6; padding-bottom: 3px; margin-bottom: 3px; }
-        .price-box { margin-top: auto; padding-top: 10px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; }
-        .price-label { font-size: 0.85rem; color: #6b7280; font-weight: 600; }
-        .price { font-weight: bold; color: #059669; font-size: 1.15rem; }
-        .upcoming-text { font-weight: bold; color: #dc2626; font-size: 0.95rem; background: #fef2f2; padding: 4px 9px; border-radius: 6px; }
-        footer { text-align: center; padding: 20px; background: #0f172a; color: #94a3b8; font-size: 0.85rem; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f1f5f9; color: #0f172a; }
+        
+        /* নেভিগেশন ও হেডার (Apple Gadgets স্টাইল) */
+        header { background-color: #0b0f19; color: #ffffff; padding: 18px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .nav-container { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 15px; }
+        .logo { font-size: 1.5rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
+        .logo span { color: #f97316; }
+        .search-bar { flex: 1; max-width: 480px; }
+        .search-bar input { width: 100%; padding: 10px 16px; border-radius: 25px; border: none; outline: none; font-size: 0.95rem; background: #1e293b; color: #fff; }
+        .search-bar input::placeholder { color: #94a3b8; }
+
+        /* ব্র্যান্ড ক্যাটাগরি বার */
+        .brand-bar { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 12px 20px; overflow-x: auto; white-space: nowrap; }
+        .brand-container { max-width: 1280px; margin: 0 auto; display: flex; gap: 10px; }
+        .cat-btn { padding: 7px 18px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 20px; cursor: pointer; font-weight: 600; font-size: 0.88rem; transition: 0.2s; }
+        .cat-btn:hover, .cat-btn.active { background: #f97316; color: #ffffff; border-color: #f97316; }
+
+        /* মেইন কন্টেইনার */
+        .container { max-width: 1280px; margin: 25px auto 50px; padding: 0 18px; }
+        .top-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .top-info h2 { font-size: 1.35rem; color: #0f172a; }
+        .count-badge { background: #e2e8f0; padding: 5px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 700; }
+
+        /* প্রোডাক্ট গ্রিড */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+        .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: 0.25s; position: relative; cursor: pointer; }
+        .card:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(0,0,0,0.08); border-color: #f97316; }
+        
+        .badge-up { position: absolute; top: 10px; left: 10px; background: #dc2626; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
+        .badge-av { position: absolute; top: 10px; left: 10px; background: #16a34a; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 12px; }
+
+        .img-box { width: 100%; height: 210px; background: #ffffff; display: flex; align-items: center; justify-content: center; padding: 15px; border-bottom: 1px solid #f1f5f9; }
+        .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+        .card-body { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+        .brand-name { font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
+        .phone-title { font-size: 1.08rem; font-weight: 700; color: #0f172a; margin: 4px 0 8px; }
+        .short-spec { font-size: 0.82rem; color: #475569; line-height: 1.5; margin-bottom: 12px; }
+        
+        .price-area { margin-top: auto; padding-top: 10px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+        .price-val { font-size: 1.15rem; font-weight: 800; color: #f97316; }
+        .up-val { font-size: 0.95rem; font-weight: 700; color: #dc2626; background: #fef2f2; padding: 4px 10px; border-radius: 6px; }
+        .detail-hint { font-size: 0.78rem; color: #2563eb; font-weight: 600; }
+
+        /* পপ-আপ ডিটেইলস বক্স (Modal) */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 999; justify-content: center; align-items: center; padding: 15px; }
+        .modal-content { background: #fff; max-width: 550px; width: 100%; border-radius: 14px; overflow: hidden; animation: fadeIn 0.2s; max-height: 90vh; overflow-y: auto; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .modal-header { background: #0b0f19; color: #fff; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .close-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+        .modal-body { padding: 20px; }
+        .modal-img { width: 100%; height: 220px; object-fit: contain; margin-bottom: 15px; background: #f8fafc; border-radius: 8px; padding: 10px; }
+        .spec-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+        .spec-table td { padding: 9px 10px; border-bottom: 1px solid #e2e8f0; }
+        .spec-table td:first-child { font-weight: 700; color: #334155; width: 35%; background: #f8fafc; }
+
+        footer { background: #0b0f19; color: #94a3b8; text-align: center; padding: 22px; font-size: 0.85rem; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>সম্পূর্ণ মোবাইল ফোন ক্যাটালগ</h1>
-    <p>আপকামিং এবং বর্তমান বাজারের জনপ্রিয় ফোনের তথ্য ও বাজারদর</p>
-</header>
-
-<div class="container">
-
-    <h2 class="section-title">আপকামিং ফোনের মডেলসমূহ (Upcoming)</h2>
-    <div class="grid">
-        <div class="card">
-            <span class="badge-upcoming">Upcoming</span>
-            <img src="https://gsmarena.com" alt="Samsung Galaxy S27 Ultra">
-            <div class="card-content">
-                <div class="brand-tag">Samsung</div>
-                <h2>Samsung Galaxy S27 Ultra</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Dynamic AMOLED</li>
-                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite Gen 6</li>
-                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+১০ MP</li>
-                    <li><strong>ব্যাটারি:</strong> ৫৫০০ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <span class="badge-upcoming">Upcoming</span>
-            <img src="https://gsmarena.com" alt="iPhone 18 Pro Max">
-            <div class="card-content">
-                <div class="brand-tag">Apple</div>
-                <h2>Apple iPhone 18 Pro Max</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Super Retina XDR</li>
-                    <li><strong>প্রসেসর:</strong> Apple A20 Pro</li>
-                    <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ৪৮+৪৮+৪৮ MP</li>
-                    <li><strong>ব্যাটারি:</strong> ৫০০০ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <span class="badge-upcoming">Upcoming</span>
-            <img src="https://gsmarena.com" alt="Xiaomi 18 Pro">
-            <div class="card-content">
-                <div class="brand-tag">Xiaomi</div>
-                <h2>Xiaomi 18 Pro</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৪ ইঞ্চি LTPO AMOLED</li>
-                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite Gen 6</li>
-                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ২০০+২০০+৫০ MP Leica</li>
-                    <li><strong>ব্যাটারি:</strong> ৬০০০ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <span class="badge-upcoming">Upcoming</span>
-            <img src="https://gsmarena.com" alt="Vivo X500 Pro">
-            <div class="card-content">
-                <div class="brand-tag">Vivo</div>
-                <h2>Vivo X500 Pro</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৩৬ ইঞ্চি LTPO AMOLED</li>
-                    <li><strong>প্রসেসর:</strong> Dimensity 9600</li>
-                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ৫০+৬৪+৫০ MP ZEISS</li>
-                    <li><strong>ব্যাটারি:</strong> ৬৫১০ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="upcoming-text">আপকামিং (Upcoming)</span>
-                </div>
-            </div>
+    <div class="nav-container">
+        <div class="logo">Mobile<span>Portal</span></div>
+        <div class="search-bar">
+            <input type="text" id="searchInput" onkeyup="filterList()" placeholder="ফোনের নাম বা ব্র্যান্ড খুঁজুন (যেমন: iPhone, S24, Pixel)...">
         </div>
     </div>
+</header>
 
-    <h2 class="section-title">বর্তমান বাজারের ফোনসমূহ (Available)</h2>
-    <div class="grid">
-        <div class="card">
-            <span class="badge-market">Available</span>
-            <img src="https://gsmarena.com" alt="Samsung Galaxy S26 Ultra">
-            <div class="card-content">
-                <div class="brand-tag">Samsung</div>
-                <h2>Samsung Galaxy S26 Ultra</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Dynamic AMOLED</li>
-                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite Gen 5</li>
-                    <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+১০ MP</li>
-                    <li><strong>ব্যাটারি:</strong> ৫০০০ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="price">৳ ১,৭৫,০০০</span>
-                </div>
-            </div>
+<div class="brand-bar">
+    <div class="brand-container">
+        <button class="cat-btn active" onclick="selectCat('all', this)">সব ফোন</button>
+        <button class="cat-btn" onclick="selectCat('upcoming', this)">আপকামিং (Upcoming)</button>
+        <button class="cat-btn" onclick="selectCat('Samsung', this)">Samsung</button>
+        <button class="cat-btn" onclick="selectCat('Apple', this)">Apple</button>
+        <button class="cat-btn" onclick="selectCat('Google', this)">Google Pixel</button>
+        <button class="cat-btn" onclick="selectCat('Xiaomi', this)">Xiaomi</button>
+        <button class="cat-btn" onclick="selectCat('OnePlus', this)">OnePlus</button>
+        <button class="cat-btn" onclick="selectCat('Vivo', this)">Vivo</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="top-info">
+        <h2 id="sectionHeading">সকল স্মার্টফোন কালেকশন</h2>
+        <span class="count-badge" id="totalCount">মোট: ২৪টি ফোন</span>
+    </div>
+    <div class="grid" id="phoneGrid"></div>
+</div>
+
+<!-- ফোনের সম্পূর্ণ ডিটেইলস দেখার পপ-আপ -->
+<div class="modal" id="detailModal" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <h3 id="mTitle">ফোনের নাম</h3>
+            <button class="close-btn" onclick="document.getElementById('detailModal').style.display='none'">&times;</button>
         </div>
-
-        <div class="card">
-            <span class="badge-market">Available</span>
-            <img src="https://gsmarena.com" alt="Apple iPhone 17 Pro Max">
-            <div class="card-content">
-                <div class="brand-tag">Apple</div>
-                <h2>Apple iPhone 17 Pro Max</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৯ ইঞ্চি Super Retina XDR</li>
-                    <li><strong>প্রসেসর:</strong> Apple A19 Pro</li>
-                    <li><strong>মেমোরি:</strong> ১২ জিবি / ২৫৬ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ৪৮+৪৮+৪৮ MP</li>
-                    <li><strong>ব্যাটারি:</strong> ৪৮২৩ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="price">৳ ২,১৬,৯৯৯</span>
-                </div>
-            </div>
+        <div class="modal-body">
+            <img id="mImg" class="modal-img" src="" alt="">
+            <table class="spec-table">
+                <tr><td>ব্র্যান্ড</td><td id="mBrand"></td></tr>
+                <tr><td>স্ট্যাটাস</td><td id="mStatus"></td></tr>
+                <tr><td>বাজারমূল্য</td><td id="mPrice" style="font-weight:bold; color:#f97316;"></td></tr>
+                <tr><td>ডিসপ্লে</td><td id="mDisplay"></td></tr>
+                <tr><td>প্রসেসর (Chipset)</td><td id="mChip"></td></tr>
+                <tr><td>র‍্যাম ও স্টোরেজ</td><td id="mRam"></td></tr>
+                <tr><td>মেইন ক্যামেরা</td><td id="mCam"></td></tr>
+                <tr><td>সেলফি ক্যামেরা</td><td id="mSelfie"></td></tr>
+                <tr><td>ব্যাটারি ও চার্জিং</td><td id="mBat"></td></tr>
+                <tr><td>অপারেটিং সিস্টেম</td><td id="mOs"></td></tr>
+            </table>
         </div>
+    </div>
+</div>
 
-        <div class="card">
-            <span class="badge-market">Available</span>
-            <img src="https://gsmarena.com" alt="Xiaomi 15 Ultra">
-            <div class="card-content">
-                <div class="brand-tag">Xiaomi</div>
-                <h2>Xiaomi 15 Ultra</h2>
-                <ul class="specs">
-                    <li><strong>ডিসপ্লে:</strong> ৬.৭৩ ইঞ্চি LTPO AMOLED</li>
-                    <li><strong>প্রসেসর:</strong> Snapdragon 8 Elite</li>
-                    <li><strong>মেমোরি:</strong> ১৬ জিবি / ৫১২ জিবি</li>
-                    <li><strong>ক্যামেরা:</strong> ২০০+৫০+৫০+৫০ MP</li>
-                    <li><strong>ব্যাটারি:</strong> ৫৪১০ mAh</li>
-                </ul>
-                <div class="price-box">
-                    <span class="price-label">মূল্য:</span>
-                    <span class="price">৳ ১,৯৫,০০০</span>
-                </div>
-            </div>
-        </div>
+<footer>
+    <p>&copy; ২০২৬ MobilePortal | শুধুমাত্র স্মার্টফোনের তথ্য ও বাজারদর জানার ওয়েবসাইট</p>
+</footer>
 
-        <div class="card">
+<script>
+// Wikimedia Commons-এর সরাসরি এবং ১০০% লোড হওয়া আসল ফোনের ছবিসহ ডাটাবেস
+const imgS24 = "https://wikimedia.org";
+const imgS24Series = "https://wikimedia.org";
+const imgIphone15PM = "https://wikimedia.org";
+const imgIphone15P = "https://wikimedia.org";
+const imgPixel9 = "https://wikimedia.org";
+const imgPixel5 = "https://wikimedia.org";
+
+const phones = [
+    // UPCOMING MODELS
+    { brand: "Samsung", name: "Samsung Galaxy S27 Ultra", status: "upcoming", price: "আপকামিং (Upcoming)", img: imgS24Series, display: "৬.৯ ইঞ্চি Dynamic LTPO AMOLED 2X", chip: "Snapdragon 8 Elite Gen 6", ram: "১৬ জিবি / ৫১২ জিবি ও ১ টিবি", cam: "২০০+৫০+৫০+১০ মেগাপিক্সেল", selfie: "১২ মেগাপিক্সেল", bat: "৫৫০০ mAh (65W ফাস্ট চার্জিং)", os: "Android 17 (One UI 9)" },
+    { brand: "Apple", name: "Apple iPhone 18 Pro Max", status: "upcoming", price: "আপকামিং (Upcoming)", img: imgIphone15PM, display: "৬.৯ ইঞ্চি Super Retina XDR OLED", chip: "Apple A20 Pro (2nm)", ram: "১২ জিবি / ২৫৬ জিবি ও ৫১২ জিবি", cam: "৪৮+৪৮+৪৮ মেগাপিক্সেল Pro Fusion", selfie: "২৪ মেগাপিক্সেল", bat: "৫০০০ mAh (MagSafe)", os: "iOS 20" },
