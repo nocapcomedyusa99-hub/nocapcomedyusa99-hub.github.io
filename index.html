@@ -3,155 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MobileDokan Style - স্মার্টফোনের বাজারদর ও বিস্তারিত তথ্য</title>
+<title>MobileDokan - স্মার্টফোন ক্যাটালগ</title>
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f6f9; color: #1e293b; }
-
-/* টপ বার ও হেডার */
-.top-strip { background: #0f172a; color: #94a3b8; font-size: 0.78rem; padding: 6px 15px; text-align: center; }
-header { background: #1e293b; color: #fff; padding: 14px 18px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
-.header-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-.brand-logo { font-size: 1.55rem; font-weight: 800; color: #fff; letter-spacing: 0.5px; }
-.brand-logo span { color: #38bdf8; }
-.search-box { flex: 1; max-width: 450px; }
-.search-box input { width: 100%; padding: 9px 15px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 0.9rem; outline: none; }
-.search-box input:focus { border-color: #38bdf8; }
-
-/* মেইন নেভিগেশন মেনু */
-.main-nav { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 10px 15px; overflow-x: auto; white-space: nowrap; }
-.nav-inner { max-width: 1240px; margin: 0 auto; display: flex; gap: 8px; }
-.nav-btn { padding: 6px 14px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; border-radius: 5px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
-.nav-btn:hover, .nav-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
-
-/* প্রাইস রেঞ্জ ফিল্টার (MobileDokan স্টাইল) */
-.filter-panel { max-width: 1240px; margin: 18px auto 0; padding: 14px 18px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; }
-.filter-title { font-size: 0.85rem; font-weight: 700; color: #475569; margin-bottom: 8px; }
-.price-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.p-chip { padding: 5px 11px; font-size: 0.8rem; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 4px; cursor: pointer; color: #334155; font-weight: 600; }
-.p-chip:hover, .p-chip.active { background: #0f172a; color: #fff; border-color: #0f172a; }
-
-/* কন্টেইনার ও সেকশন হেডার */
-.container { max-width: 1240px; margin: 20px auto 50px; padding: 0 15px; }
-.sec-header { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 12px 16px; border-left: 4px solid #0284c7; border-radius: 4px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-.sec-header h2 { font-size: 1.2rem; color: #0f172a; }
-.count-tag { font-size: 0.82rem; font-weight: 700; color: #0284c7; background: #e0f2fe; padding: 4px 10px; border-radius: 12px; }
-
-/* ফোন কার্ড গ্রিড */
+body { font-family: sans-serif; background: #f4f6f9; color: #1e293b; }
+header { background: #1e293b; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; }
+.header-inner { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.logo { font-size: 1.5rem; font-weight: 800; color: #fff; }
+.logo span { color: #38bdf8; }
+.search-box { flex: 1; min-width: 220px; max-width: 400px; }
+.search-box input { width: 100%; padding: 9px 14px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; outline: none; }
+.nav-bar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 15px; overflow-x: auto; white-space: nowrap; }
+.nav-btn { padding: 6px 14px; margin-right: 6px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 5px; font-weight: 600; cursor: pointer; }
+.nav-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+.container { max-width: 1200px; margin: 20px auto 50px; padding: 0 15px; }
+.budget-box { background: #fff; padding: 12px 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 18px; }
+.p-btn { padding: 5px 10px; margin: 4px 4px 0 0; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 4px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.p-btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: 0.2s; }
-.card:hover { border-color: #0284c7; box-shadow: 0 8px 18px rgba(0,0,0,0.08); transform: translateY(-3px); }
-
-/* স্ট্যাটাস ব্যাজ */
-.tag-up { position: absolute; top: 8px; left: 8px; background: #dc2626; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-.tag-off { position: absolute; top: 8px; left: 8px; background: #16a34a; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-.tag-unoff { position: absolute; top: 8px; left: 8px; background: #d97706; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
-.rating-badge { position: absolute; top: 8px; right: 8px; background: #0f172a; color: #facc15; font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 4px; }
-
-.img-wrap { width: 100%; height: 185px; display: flex; align-items: center; justify-content: center; padding: 14px; background: #fff; border-bottom: 1px solid #f1f5f9; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+.badge { position: absolute; top: 8px; left: 8px; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+.bg-up { background: #dc2626; }
+.bg-off { background: #16a34a; }
+.bg-unoff { background: #d97706; }
+.img-wrap { width: 100%; height: 185px; display: flex; align-items: center; justify-content: center; padding: 14px; border-bottom: 1px solid #f1f5f9; }
 .img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-.card-info { padding: 12px 14px; flex-grow: 1; display: flex; flex-direction: column; }
-.phone-name { font-size: 1rem; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
-.phone-price { font-size: 1.05rem; font-weight: 800; color: #0284c7; margin-bottom: 8px; }
-.phone-price.upcoming { color: #dc2626; }
-
-.mini-specs { list-style: none; font-size: 0.78rem; color: #475569; line-height: 1.55; margin-bottom: 12px; border-top: 1px dashed #e2e8f0; padding-top: 6px; }
-.mini-specs li strong { color: #1e293b; }
-
-.view-btn { margin-top: auto; width: 100%; padding: 8px; background: #f1f5f9; border: 1px solid #cbd5e1; color: #0f172a; font-weight: 700; font-size: 0.82rem; border-radius: 5px; cursor: pointer; text-align: center; transition: 0.2s; }
-.view-btn:hover { background: #0284c7; color: #fff; border-color: #0284c7; }
-
-/* ডিটেইলস পপআপ (Modal) */
-.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.75); z-index: 999; justify-content: center; align-items: center; padding: 15px; }
-.modal-card { background: #fff; max-width: 520px; width: 100%; border-radius: 10px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
-.modal-top { background: #1e293b; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
-.close-x { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
-.modal-content { padding: 18px; }
-.modal-img { width: 100%; height: 200px; object-fit: contain; background: #f8fafc; border-radius: 6px; padding: 10px; margin-bottom: 12px; border: 1px solid #e2e8f0; }
-.spec-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-.spec-table td { padding: 8px 10px; border: 1px solid #e2e8f0; }
-.spec-table td:first-child { font-weight: 700; background: #f8fafc; width: 35%; color: #334155; }
-
-footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 22px 15px; font-size: 0.82rem; }
+.card-body { padding: 14px; flex-grow: 1; display: flex; flex-direction: column; }
+.p-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.p-price { font-size: 1.05rem; font-weight: 800; color: #0284c7; margin-bottom: 8px; }
+.p-price.up { color: #dc2626; }
+.specs { list-style: none; font-size: 0.8rem; color: #475569; line-height: 1.5; margin-bottom: 12px; }
+.view-btn { margin-top: auto; width: 100%; padding: 9px; background: #0284c7; color: #fff; border: none; border-radius: 5px; font-weight: 700; cursor: pointer; }
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 999; justify-content: center; align-items: center; padding: 15px; }
+.modal-box { background: #fff; max-width: 480px; width: 100%; border-radius: 10px; overflow: hidden; max-height: 90vh; overflow-y: auto; }
+.modal-head { background: #1e293b; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+.close-btn { background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
+.modal-body { padding: 16px; }
+.modal-img { width: 100%; height: 190px; object-fit: contain; background: #f8fafc; margin-bottom: 12px; padding: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+td { padding: 8px; border: 1px solid #e2e8f0; }
+td:first-child { font-weight: 700; background: #f8fafc; width: 35%; }
+footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 0.85rem; }
 </style>
 </head>
 <body>
 
-<div class="top-strip">বাংলাদেশের সকল অফিসিয়াল, আনঅফিসিয়াল ও আপকামিং স্মার্টফোনের বাজারদর এবং বিস্তারিত স্পেসিফিকেশন</div>
-
 <header>
     <div class="header-inner">
-        <div class="brand-logo">Mobile<span>Dokan</span></div>
+        <div class="logo">Mobile<span>Dokan</span></div>
         <div class="search-box">
-            <input type="text" id="searchInput" onkeyup="renderPhones()" placeholder="ফোনের মডেল বা ব্র্যান্ড লিখে খুঁজুন (যেমন: S27, iPhone, OnePlus)...">
+            <input type="text" id="searchInput" onkeyup="renderPhones()" placeholder="ফোনের নাম বা ব্র্যান্ড খুঁজুন...">
         </div>
     </div>
 </header>
 
-<div class="main-nav">
-    <div class="nav-inner">
-        <button class="nav-btn active" onclick="filterType('all', this)">সব ফোন</button>
-        <button class="nav-btn" onclick="filterType('upcoming', this)">Upcoming</button>
-        <button class="nav-btn" onclick="filterType('official', this)">Official</button>
-        <button class="nav-btn" onclick="filterType('unofficial', this)">Unofficial</button>
-        <button class="nav-btn" onclick="filterType('Samsung', this)">Samsung</button>
-        <button class="nav-btn" onclick="filterType('Apple', this)">Apple</button>
-        <button class="nav-btn" onclick="filterType('Xiaomi', this)">Xiaomi</button>
-        <button class="nav-btn" onclick="filterType('OnePlus', this)">OnePlus</button>
-        <button class="nav-btn" onclick="filterType('Vivo', this)">Vivo</button>
-        <button class="nav-btn" onclick="filterType('Google', this)">Google</button>
-    </div>
+<div class="nav-bar">
+    <button class="nav-btn active" onclick="setType('all', this)">সব ফোন</button>
+    <button class="nav-btn" onclick="setType('upcoming', this)">Upcoming</button>
+    <button class="nav-btn" onclick="setType('official', this)">Official</button>
+    <button class="nav-btn" onclick="setType('unofficial', this)">Unofficial</button>
+    <button class="nav-btn" onclick="setType('Samsung', this)">Samsung</button>
+    <button class="nav-btn" onclick="setType('Apple', this)">Apple</button>
+    <button class="nav-btn" onclick="setType('Google', this)">Google</button>
+    <button class="nav-btn" onclick="setType('Xiaomi', this)">Xiaomi</button>
 </div>
 
 <div class="container">
-    <div class="filter-panel">
-        <div class="filter-title">বাজেট অনুযায়ী ফোন খুঁজুন (Price Range):</div>
-        <div class="price-chips">
-            <button class="p-chip active" onclick="filterPrice('all', this)">সব বাজেট</button>
-            <button class="p-chip" onclick="filterPrice('under30', this)">৳৩০,০০০ এর নিচে</button>
-            <button class="p-chip" onclick="filterPrice('30to70', this)">৳৩০,০০০ – ৳৭০,০০০</button>
-            <button class="p-chip" onclick="filterPrice('70to150', this)">৳৭০,০০০ – ৳১,৫০,০০০</button>
-            <button class="p-chip" onclick="filterPrice('above150', this)">৳১,৫০,০০০+</button>
-        </div>
-    </div>
-
-    <div class="sec-header" style="margin-top:20px;">
-        <h2 id="listTitle">সকল মোবাইল ফোন তালিকা</h2>
-        <span class="count-tag" id="phoneCount">মোট: ১৬টি ফোন</span>
+    <div class="budget-box">
+        <div style="font-size:0.85rem; font-weight:700; margin-bottom:5px;">বাজেট অনুযায়ী খুঁজুন:</div>
+        <button class="p-btn active" onclick="setPrice('all', this)">সব বাজেট</button>
+        <button class="p-btn" onclick="setPrice('u50', this)">৳৫০,০০০ এর নিচে</button>
+        <button class="p-btn" onclick="setPrice('50to150', this)">৳৫০,০০০ - ৳১,৫০,০০০</button>
+        <button class="p-btn" onclick="setPrice('a150', this)">৳১,৫০,০০০+</button>
     </div>
 
     <div class="grid" id="phoneGrid"></div>
 </div>
 
-<!-- বিস্তারিত তথ্য দেখার পপআপ -->
 <div class="modal" id="specModal" onclick="if(event.target.id==='specModal') closeModal()">
-    <div class="modal-card">
-        <div class="modal-top">
-            <h3 id="mTitle">ফোনের নাম</h3>
-            <button class="close-x" onclick="closeModal()">&times;</button>
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="mTitle"></h3>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
         </div>
-        <div class="modal-content">
+        <div class="modal-body">
             <img id="mImg" class="modal-img" src="" alt="">
-            <table class="spec-table">
+            <table>
                 <tr><td>ব্র্যান্ড</td><td id="mBrand"></td></tr>
                 <tr><td>স্ট্যাটাস</td><td id="mType"></td></tr>
-                <tr><td>বাজারমূল্য</td><td id="mPrice" style="font-weight:bold; color:#0284c7;"></td></tr>
-                <tr><td>রিলিজ ডেট</td><td id="mRel"></td></tr>
-                <tr><td>অপারেটিং সিস্টেম</td><td id="mOs"></td></tr>
+                <tr><td>মূল্য</td><td id="mPrice" style="font-weight:bold; color:#0284c7;"></td></tr>
+                <tr><td>রিলিজ</td><td id="mRel"></td></tr>
                 <tr><td>ডিসপ্লে</td><td id="mDisp"></td></tr>
-                <tr><td>প্রসেসর (Chipset)</td><td id="mChip"></td></tr>
-                <tr><td>র‍্যাম ও স্টোরেজ</td><td id="mRam"></td></tr>
-                <tr><td>মেইন ক্যামেরা</td><td id="mCam"></td></tr>
-                <tr><td>ব্যাটারি ও চার্জিং</td><td id="mBat"></td></tr>
+                <tr><td>প্রসেসর</td><td id="mChip"></td></tr>
+                <tr><td>মেমোরি</td><td id="mRam"></td></tr>
+                <tr><td>ক্যামেরা</td><td id="mCam"></td></tr>
+                <tr><td>ব্যাটারি</td><td id="mBat"></td></tr>
             </table>
         </div>
     </div>
 </div>
 
 <footer>
-    <p>&copy; ২০২৬ MobileDokan Portal | শুধুমাত্র তথ্য ও বাজারদর জানার জন্য নির্মিত</p>
+    <p>&copy; ২০২৬ MobileDokan Portal | সকল তথ্য ও বাজারদর</p>
 </footer>
 
 <script>
-const imgSam1 = "https://wikimedia.org";
+var imgS1 = "https://wikimedia.org";
+var imgS2 = "https://wikimedia.org";
+var imgA1 = "https://wikimedia.org";
+var imgA2 = "https://wikimedia.org";
+var imgP1 = "https://wikimedia.org";
+var imgP2 = "https://wikimedia.org";
+
+var phones = [
+    { b: "Samsung", n: "Galaxy S27 Ultra", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Jan 2027", d: "6.9 inch AMOLED", c: "SD 8 Elite Gen 6", rm: "16GB / 512GB", cm: "200MP Quad", bt: "5500mAh", i: imgS1 },
+    { b: "Apple", n: "iPhone 20 Pro Max", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Sep 2027", d: "6.9 inch OLED", c: "Apple A21 Pro", rm: "12GB / 512GB", cm: "200MP Triple", bt: "5200mAh", i: imgA1 },
+    { b: "Google", n: "Pixel 11 Pro XL", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Aug 2027", d: "6.8 inch OLED", c: "Tensor G6", rm: "16GB / 256GB", cm: "50MP Triple", bt: "5300mAh", i: imgP1 },
+    { b: "Xiaomi", n: "Xiaomi 18 Pro", t: "upcoming", p: 0, pt: "Coming soon", rel: "Exp. Dec 2026", d: "6.4 inch AMOLED", c: "SD 8 Elite Gen 6", rm: "16GB / 512GB", cm: "200MP Leica", bt: "6000mAh", i: imgS2 },
+    { b: "Samsung", n: "Galaxy S26 Ultra", t: "official", p: 175000, pt: "৳ ১,৭৫,০০০", rel: "2026, Jan 22", d: "6.9 inch AMOLED", c: "SD 8 Elite Gen 5", rm: "12GB / 256GB", cm: "200MP Quad", bt: "5000mAh", i: imgS1 },
+    { b: "Apple", n: "iPhone 17 Pro Max", t: "official", p: 216999, pt: "৳ ২,১৬,৯৯৯", rel: "2025, Sep 19", d: "6.9 inch OLED", c: "Apple A19 Pro", rm: "12GB / 256GB", cm: "48MP Triple", bt: "4823mAh", i: imgA1 },
+    { b: "Apple", n: "iPhone 16 Pro", t: "unofficial", p: 155000, pt: "৳ ১,৫৫,০০০", rel: "2024, Sep 20", d: "6.3 inch OLED", c: "Apple A18 Pro", rm: "8GB / 128GB", cm: "48MP Triple", bt: "3582mAh", i: imgA2 },
+    { b: "Google", n: "Pixel 9 Pro XL", t: "unofficial", p: 128000, pt: "৳ ১,২৮,০০০", rel: "2024, Aug 22", d: "6.8 inch OLED", c: "Tensor G4", rm: "16GB / 256GB", cm: "50MP Triple", bt: "5060mAh", i: imgP1 },
+    { b: "Samsung", n: "Galaxy A55 5G", t: "official", p: 48500, pt: "৳ ৪৮,৫০০", rel: "2024, Mar 15", d: "6.6 inch AMOLED", c: "Exynos 1480", rm: "8GB / 128GB", cm: "50MP Triple", bt: "5000mAh", i: imgS2 },
+    { b: "Xiaomi", n: "Redmi Note 15", t: "official", p: 27999, pt: "৳ ২৭,৯৯৯", rel: "2026, Jan 10", d: "6.67 inch AMOLED", c: "SD 6 Gen 3", rm: "8GB / 128GB", cm: "108MP Triple", bt: "5500mAh", i: imgP2 }
+];
+
+var curType = 'all';
+var curPrice = 'all';
+
+function renderPhones() {
+    var q = document.getElementById('searchInput').value.toLowerCase();
+    var html = '';
+    for (var i = 0; i < phones.length; i++) {
+        var x = phones[i];
+        var mType = (curType === 'all') || (x.t === curType) || (x.b.toLowerCase() === curType.toLowerCase());
+        var mTxt = (x.n.toLowerCase().indexOf(q) !== -1) || (x.b.toLowerCase().indexOf(q) !== -1);
+        var mPrice = true;
