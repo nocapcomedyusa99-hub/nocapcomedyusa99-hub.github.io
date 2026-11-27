@@ -7,12 +7,12 @@
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: sans-serif; background: #f1f5f9; color: #0f172a; }
-header { background: #0f172a; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+header { background: #0f172a; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 100; }
 .h-wrap { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
 .logo { font-size: 1.45rem; font-weight: 800; color: #fff; }
 .logo span { color: #38bdf8; }
 .search { flex: 1; min-width: 210px; max-width: 400px; }
-.search input { width: 100%; padding: 9px 14px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; outline: none; font-size: 0.9rem; }
+.search input { width: 100%; padding: 9px 14px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #fff; outline: none; }
 .nav { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 10px 14px; overflow-x: auto; white-space: nowrap; }
 .btn-cat { padding: 6px 13px; margin-right: 5px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 5px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .btn-cat.active { background: #0284c7; color: #fff; border-color: #0284c7; }
@@ -22,14 +22,13 @@ header { background: #0f172a; color: #fff; padding: 14px 16px; position: sticky;
 .btn-p.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 .badge-cnt { background: #e0f2fe; color: #0284c7; padding: 5px 12px; border-radius: 6px; font-weight: 700; font-size: 0.88rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 15px; }
-.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; position: relative; cursor: pointer; transition: 0.2s; }
+.card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; position: relative; cursor: pointer; }
 .card:hover { border-color: #0284c7; box-shadow: 0 6px 15px rgba(0,0,0,0.08); }
 .tag { position: absolute; top: 8px; left: 8px; color: #fff; font-size: 0.7rem; font-weight: 700; padding: 3px 8px; border-radius: 4px; z-index: 2; }
 .t-up { background: #dc2626; }
 .t-off { background: #16a34a; }
 .t-un { background: #d97706; }
-.img-box { width: 100%; height: 185px; display: flex; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid #f1f5f9; background: #fff; }
-.img-box img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+.img-box { width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; padding: 12px; border-bottom: 1px solid #f1f5f9; background: #f8fafc; }
 .c-body { padding: 13px; flex-grow: 1; display: flex; flex-direction: column; }
 .c-brand { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; }
 .c-name { font-size: 0.98rem; font-weight: 700; margin: 3px 0; color: #0f172a; }
@@ -42,7 +41,7 @@ header { background: #0f172a; color: #fff; padding: 14px 16px; position: sticky;
 .m-head { background: #0f172a; color: #fff; padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; }
 .m-close { background: none; border: none; color: #fff; font-size: 1.6rem; cursor: pointer; }
 .m-body { padding: 15px; }
-.m-img { width: 100%; height: 190px; object-fit: contain; background: #f8fafc; margin-bottom: 12px; padding: 8px; border: 1px solid #e2e8f0; border-radius: 6px; }
+.m-pic { width: 100%; height: 170px; display: flex; align-items: center; justify-content: center; background: #f8fafc; margin-bottom: 12px; border: 1px solid #e2e8f0; border-radius: 6px; }
 table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
 td { padding: 8px; border: 1px solid #e2e8f0; }
 td:first-child { font-weight: 700; background: #f8fafc; width: 36%; }
@@ -97,7 +96,7 @@ footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 18px;
             <button class="m-close" onclick="closePop()">&times;</button>
         </div>
         <div class="m-body">
-            <img id="pImg" class="m-img" src="" alt="">
+            <div class="m-pic" id="pImg"></div>
             <table>
                 <tr><td>ব্র্যান্ড</td><td id="pBrand"></td></tr>
                 <tr><td>স্ট্যাটাস</td><td id="pType"></td></tr>
@@ -119,17 +118,16 @@ footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 18px;
 
 <script>
 var db = [
-    ["Samsung", "Galaxy S27 Ultra", "upcoming", 0, "Coming soon", "Exp. Jan 2027", "6.9 inch AMOLED", "SD 8 Elite Gen 6", "16GB / 512GB", "200MP Quad", "5500mAh", "1e293b"],
-    ["Samsung", "Galaxy S27 Pro", "upcoming", 0, "Coming soon", "Exp. Jan 2027", "6.3 inch AMOLED", "Exynos 2700", "12GB / 256GB", "50MP Triple", "4500mAh", "1e293b"],
-    ["Apple", "iPhone 20 Pro Max", "upcoming", 0, "Coming soon", "Exp. Sep 2027", "6.9 inch OLED", "Apple A21 Pro", "12GB / 512GB", "200MP Triple", "5200mAh", "334155"],
-    ["Apple", "iPhone 20 Pro", "upcoming", 0, "Coming soon", "Exp. Sep 2027", "6.3 inch OLED", "Apple A21 Pro", "12GB / 256GB", "48MP Triple", "4000mAh", "334155"],
-    ["Google", "Pixel 11 Pro XL", "upcoming", 0, "Coming soon", "Exp. Aug 2027", "6.8 inch OLED", "Tensor G6", "16GB / 256GB", "50MP Triple", "5300mAh", "0f172a"],
-    ["Xiaomi", "Xiaomi 18 Pro", "upcoming", 0, "Coming soon", "Exp. Dec 2026", "6.4 inch AMOLED", "SD 8 Elite Gen 6", "16GB / 512GB", "200MP Leica", "6000mAh", "ea580c"],
-    ["Vivo", "Vivo S70 Pro", "upcoming", 0, "Coming soon", "Exp. Dec 2026", "6.78 inch AMOLED", "Dimensity 9500", "16GB / 512GB", "200MP ZEISS", "7000mAh", "2563eb"],
-    ["Realme", "Realme 17 Pro+", "upcoming", 0, "Coming soon", "Exp. Dec 2026", "6.78 inch OLED", "SD 8s Gen 4", "12GB / 256GB", "50MP Triple", "10000mAh", "ca8a04"],
+    {b:"Samsung", n:"Galaxy S27 Ultra", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Jan 2027", d:"6.9 inch AMOLED", c:"SD 8 Elite Gen 6", rm:"16GB / 512GB", cm:"200MP Quad", bt:"5500mAh", cl:"#1e3a8a"},
+    {b:"Samsung", n:"Galaxy S27 Pro", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Jan 2027", d:"6.3 inch AMOLED", c:"Exynos 2700", rm:"12GB / 256GB", cm:"50MP Triple", bt:"4500mAh", cl:"#1d4ed8"},
+    {b:"Apple", n:"iPhone 20 Pro Max", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Sep 2027", d:"6.9 inch OLED", c:"Apple A21 Pro", rm:"12GB / 512GB", cm:"200MP Triple", bt:"5200mAh", cl:"#334155"},
+    {b:"Apple", n:"iPhone 20 Pro", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Sep 2027", d:"6.3 inch OLED", c:"Apple A21 Pro", rm:"12GB / 256GB", cm:"48MP Triple", bt:"4000mAh", cl:"#475569"},
+    {b:"Google", n:"Pixel 11 Pro XL", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Aug 2027", d:"6.8 inch OLED", c:"Tensor G6", rm:"16GB / 256GB", cm:"50MP Triple", bt:"5300mAh", cl:"#0f172a"},
+    {b:"Xiaomi", n:"Xiaomi 18 Pro", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Dec 2026", d:"6.4 inch AMOLED", c:"SD 8 Elite Gen 6", rm:"16GB / 512GB", cm:"200MP Leica", bt:"6000mAh", cl:"#ea580c"},
+    {b:"Vivo", n:"Vivo S70 Pro", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Dec 2026", d:"6.78 inch AMOLED", c:"Dimensity 9500", rm:"16GB / 512GB", cm:"200MP ZEISS", bt:"7000mAh", cl:"#2563eb"},
+    {b:"Realme", n:"Realme 17 Pro+", t:"upcoming", p:0, pt:"Coming soon", rel:"Exp. Dec 2026", d:"6.78 inch OLED", c:"SD 8s Gen 4", rm:"12GB / 256GB", cm:"50MP Triple", bt:"10000mAh", cl:"#ca8a04"},
 
-    ["Samsung", "Galaxy S26 Ultra", "official", 175000, "৳ ১,৭৫,০০০", "2026, Jan 22", "6.9 inch AMOLED", "SD 8 Elite Gen 5", "12GB / 256GB", "200MP Quad", "5000mAh", "1d4ed8"],
-    ["Samsung", "Galaxy S26+", "official", 135000, "৳ ১,৩৫,০০০", "2026, Jan 22", "6.7 inch AMOLED", "Exynos 2600", "12GB / 256GB", "50MP Triple", "4900mAh", "1d4ed8"],
-    ["Samsung", "Galaxy S25 Ultra", "official", 155000, "৳ ১,৫৫,০০০", "2025, Jan 22", "6.9 inch AMOLED", "SD 8 Elite", "12GB / 256GB", "200MP Quad", "5000mAh", "1e40af"],
-    ["Samsung", "Galaxy S24 Ultra", "unofficial", 128000, "৳ ১,২৮,০০০", "2024, Jan 24", "6.8 inch AMOLED", "SD 8 Gen 3", "12GB / 256GB", "200MP Quad", "5000mAh", "1e3a8a"],
-    ["Samsung", "Galaxy Z Fold 7", "official", 215000, "৳ ২,১৫,০০০", "2025, Jul 10", "8.0 inch Foldable", "SD 8 Elite", "16GB / 512GB", "200MP Triple", "4600mAh", "0f172a"],
+    {b:"Samsung", n:"Galaxy S26 Ultra", t:"official", p:175000, pt:"৳ ১,৭৫,০০০", rel:"2026, Jan 22", d:"6.9 inch AMOLED", c:"SD 8 Elite Gen 5", rm:"12GB / 256GB", cm:"200MP Quad", bt:"5000mAh", cl:"#1d4ed8"},
+    {b:"Samsung", n:"Galaxy S26+", t:"official", p:135000, pt:"৳ ১,৩৫,০০০", rel:"2026, Jan 22", d:"6.7 inch AMOLED", c:"Exynos 2600", rm:"12GB / 256GB", cm:"50MP Triple", bt:"4900mAh", cl:"#2563eb"},
+    {b:"Samsung", n:"Galaxy S25 Ultra", t:"official", p:155000, pt:"৳ ১,৫৫,০০০", rel:"2025, Jan 22", d:"6.9 inch AMOLED", c:"SD 8 Elite", rm:"12GB / 256GB", cm:"200MP Quad", bt:"5000mAh", cl:"#1e40af"},
+    {b:"Samsung", n:"Galaxy S24 Ultra", t:"unofficial", p:128000, pt:"৳ ১,২৮,০০০", rel:"2024, Jan 24", d:"6.8 inch AMOLED", c:"SD 8 Gen 3", rm:"12GB / 256GB", cm:"200MP Quad", bt:"5000mAh", cl:"#1e3a8a"},
